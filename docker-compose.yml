@@ -1,0 +1,31 @@
+version: '3.8'
+
+# Author: Kevin Suasnavas
+# Fecha: 5-12-2025
+# Descripción: Archivo de configuración Docker Compose para levantar un contenedor
+# de MySQL con persistencia de datos y red aislada para la aplicación.
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: estudiantes-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: estudiantes_db
+      MYSQL_USER: estudiante_user
+      MYSQL_PASSWORD: estudiante_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - estudiantes-network
+
+volumes:
+  mysql-data:
+
+networks:
+  estudiantes-network:
+    driver: bridge
